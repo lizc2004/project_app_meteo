@@ -1,0 +1,564 @@
+/* ============================================
+   Layout principale
+============================================ */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(180, 210, 240, 0.35) 0%,
+      transparent 60%
+    ),
+    var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  .app {
+    background:
+      radial-gradient(
+        ellipse at top,
+        rgba(60, 90, 130, 0.25) 0%,
+        transparent 60%
+      ),
+      var(--bg);
+  }
+}
+
+/* ============================================
+   NUVOLE — sfondo decorativo
+============================================ */
+.clouds {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.85);
+  filter: blur(0.4px);
+  animation: cloud-drift linear infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cloud {
+    color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-20vw); }
+  to   { transform: translateX(120vw); }
+}
+
+/* Nuvole posizionate in altezze e dimensioni diverse */
+.cloud--1 {
+  top: 8%;
+  width: 280px;
+  height: 110px;
+  opacity: 0.9;
+  animation-duration: 90s;
+  animation-delay: -10s;
+}
+.cloud--2 {
+  top: 22%;
+  width: 200px;
+  height: 80px;
+  opacity: 0.7;
+  animation-duration: 110s;
+  animation-delay: -45s;
+}
+.cloud--3 {
+  top: 45%;
+  width: 340px;
+  height: 130px;
+  opacity: 0.55;
+  animation-duration: 130s;
+  animation-delay: -70s;
+}
+.cloud--4 {
+  top: 65%;
+  width: 220px;
+  height: 90px;
+  opacity: 0.6;
+  animation-duration: 100s;
+  animation-delay: -25s;
+}
+.cloud--5 {
+  top: 78%;
+  width: 300px;
+  height: 115px;
+  opacity: 0.45;
+  animation-duration: 140s;
+  animation-delay: -55s;
+}
+.cloud--6 {
+  top: 35%;
+  width: 160px;
+  height: 65px;
+  opacity: 0.5;
+  animation-duration: 80s;
+  animation-delay: -5s;
+}
+
+/* Le nuvole non devono coprire il contenuto */
+.home,
+.detail {
+  position: relative;
+  z-index: 1;
+}
+
+/* Rispetta l'utente che disattiva animazioni */
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    animation: none;
+  }
+}
+
+/* ============================================
+   HOME
+============================================ */
+.home {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.home-inner {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+.home-title {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.home-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-soft);
+  margin-bottom: 2.5rem;
+  line-height: 1.5;
+}
+
+.home-hint {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+/* ============================================
+   SEARCH BAR
+============================================ */
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+
+.search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.search-form:focus-within {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  display: flex;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 1rem 1rem 1rem 48px;
+  font-size: 1.0625rem;
+  color: var(--text-h);
+}
+
+.search-input::placeholder {
+  color: var(--text-soft);
+}
+
+.search-loading {
+  width: 14px;
+  height: 14px;
+  margin-right: 16px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  z-index: 20;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.search-results li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.search-results li.is-highlighted,
+.search-results li:hover {
+  background: var(--accent-soft);
+}
+
+.search-results .city-name {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.search-results .city-meta {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.search-error {
+  color: var(--danger);
+  padding: 0.75rem 0.875rem;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   DETAIL — header / nav
+============================================ */
+.detail {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-h);
+  font-size: 0.9rem;
+  background: var(--surface);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.back-link:hover {
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+}
+
+.detail-search {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================
+   STATE / ERROR
+============================================ */
+.state-message {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-soft);
+}
+
+.state-message.error {
+  color: var(--danger);
+}
+
+.btn-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--text-h);
+  border-bottom: 1px solid currentColor;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   CURRENT WEATHER
+============================================ */
+.current {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 2.5rem;
+}
+
+.current-place h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin: 0;
+}
+
+.current-place-meta {
+  color: var(--text-soft);
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.current-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.75rem 0 1.5rem;
+  flex-wrap: wrap;
+}
+
+.current-icon {
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  margin-left: -1rem;
+}
+
+.current-temp {
+  font-size: clamp(3.5rem, 9vw, 5.5rem);
+  font-weight: 300;
+  color: var(--text-h);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.current-desc {
+  font-size: 1.125rem;
+  color: var(--text-h);
+  text-transform: capitalize;
+  margin-top: 0.25rem;
+}
+
+.current-feels {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.umbrella-hint {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 1rem;
+}
+
+.umbrella-hint strong {
+  color: var(--text-h);
+  margin-right: 0.4rem;
+}
+
+.umbrella-hint--yes {
+  border-color: rgba(80, 130, 220, 0.4);
+}
+
+.umbrella-hint--no {
+  border-color: rgba(50, 160, 90, 0.35);
+}
+
+.current-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.current-stats > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.current-stats dt {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.current-stats dd {
+  margin: 0.25rem 0 0;
+  color: var(--text-h);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* ============================================
+   FORECAST 5 GIORNI
+============================================ */
+.section-title {
+  margin: 0 0 1.25rem;
+  color: var(--text-h);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.875rem;
+}
+
+.forecast-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.125rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.forecast-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.forecast-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.forecast-weekday {
+  color: var(--text-h);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.forecast-date {
+  color: var(--text-soft);
+  font-size: 0.8rem;
+}
+
+.forecast-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0.25rem 0;
+}
+
+.forecast-description {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  text-transform: capitalize;
+  margin-bottom: 0.75rem;
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+}
+
+.forecast-temps {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 1.0625rem;
+}
+
+.temp-max {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.temp-sep {
+  color: var(--border-strong);
+}
+
+.temp-min {
+  color: var(--text-soft);
+}
+
+.forecast-pop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #5a86c4;
+}
+
+@media (prefers-color-scheme: dark) {
+  .forecast-pop {
+    color: #88aae0;
+  }
+}
+
+/* ============================================
+   Mobile tweaks
+============================================ */
+@media (max-width: 600px) {
+  .detail-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .back-link {
+    align-self: flex-start;
+  }
+  .current-main {
+    gap: 0;
+  }
+  .current-icon {
+    margin-left: -0.5rem;
+  }
+}

@@ -123,6 +123,9 @@ export default function CityDetail() {
                 <p className="current-feels">
                   Percepita {Math.round(current.main.feels_like)}°
                 </p>
+                <p className="current-updated">
+                  Aggiornato alle {formatLocalTime(current)} (ora locale)
+                </p>
               </div>
             </div>
 
@@ -163,6 +166,14 @@ export default function CityDetail() {
       )}
     </main>
   )
+}
+
+function formatLocalTime(current) {
+  // current.dt è UTC, current.timezone è offset in secondi dalla città
+  const local = new Date((current.dt + current.timezone) * 1000)
+  const hh = String(local.getUTCHours()).padStart(2, '0')
+  const mm = String(local.getUTCMinutes()).padStart(2, '0')
+  return `${hh}:${mm}`
 }
 
 function UmbrellaHint({ forecast, current }) {

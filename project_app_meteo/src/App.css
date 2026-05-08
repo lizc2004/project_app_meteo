@@ -43,14 +43,18 @@
 
 .cloud {
   position: absolute;
-  color: rgba(255, 255, 255, 0.85);
-  filter: blur(0.4px);
+  background-image: url('/darkCloud.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
   animation: cloud-drift linear infinite;
 }
 
 @media (prefers-color-scheme: dark) {
   .cloud {
-    color: rgba(255, 255, 255, 0.05);
+    /* In dark mode invertiamo la nuvola scura per renderla chiara, e abbassiamo l'opacità */
+    filter: invert(1);
+    opacity: 0.08;
   }
 }
 
@@ -62,49 +66,49 @@
 /* Nuvole posizionate in altezze e dimensioni diverse */
 .cloud--1 {
   top: 8%;
-  width: 280px;
-  height: 110px;
-  opacity: 0.9;
+  width: 320px;
+  height: 180px;
+  opacity: 0.55;
   animation-duration: 90s;
   animation-delay: -10s;
 }
 .cloud--2 {
   top: 22%;
-  width: 200px;
-  height: 80px;
-  opacity: 0.7;
+  width: 220px;
+  height: 130px;
+  opacity: 0.4;
   animation-duration: 110s;
   animation-delay: -45s;
 }
 .cloud--3 {
   top: 45%;
-  width: 340px;
-  height: 130px;
-  opacity: 0.55;
+  width: 380px;
+  height: 220px;
+  opacity: 0.35;
   animation-duration: 130s;
   animation-delay: -70s;
 }
 .cloud--4 {
   top: 65%;
-  width: 220px;
-  height: 90px;
-  opacity: 0.6;
+  width: 260px;
+  height: 150px;
+  opacity: 0.45;
   animation-duration: 100s;
   animation-delay: -25s;
 }
 .cloud--5 {
   top: 78%;
-  width: 300px;
-  height: 115px;
-  opacity: 0.45;
+  width: 340px;
+  height: 195px;
+  opacity: 0.3;
   animation-duration: 140s;
   animation-delay: -55s;
 }
 .cloud--6 {
   top: 35%;
-  width: 160px;
-  height: 65px;
-  opacity: 0.5;
+  width: 180px;
+  height: 105px;
+  opacity: 0.4;
   animation-duration: 80s;
   animation-delay: -5s;
 }
@@ -388,6 +392,13 @@
   color: var(--text-soft);
   font-size: 0.95rem;
   margin-top: 0.25rem;
+}
+
+.current-updated {
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  opacity: 0.75;
 }
 
 .umbrella-hint {

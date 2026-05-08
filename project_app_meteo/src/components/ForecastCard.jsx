@@ -1,4 +1,4 @@
-import { iconUrl } from '../api/weather'
+import WeatherIcon from './WeatherIcon'
 
 const WEEKDAYS = [
   'Domenica',
@@ -22,12 +22,11 @@ export default function ForecastCard({ day, isFirst }) {
         <span className="forecast-date">{dayMonth}</span>
       </header>
 
-      <img
-        src={iconUrl(day.icon)}
+      <WeatherIcon
+        code={day.icon}
+        size={64}
         alt={day.description}
         className="forecast-icon"
-        width="64"
-        height="64"
       />
 
       <p className="forecast-description">{day.description}</p>

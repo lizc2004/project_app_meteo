@@ -3,11 +3,11 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import {
   getCurrentWeather,
   getForecast,
-  iconUrl,
   searchCities,
 } from '../api/weather'
 import ForecastCard from '../components/ForecastCard'
 import SearchBar from '../components/SearchBar'
+import WeatherIcon from '../components/WeatherIcon'
 
 export default function CityDetail() {
   const { cityName } = useParams()
@@ -106,12 +106,11 @@ export default function CityDetail() {
             </div>
 
             <div className="current-main">
-              <img
-                src={iconUrl(current.weather[0].icon, '4x')}
+              <WeatherIcon
+                code={current.weather[0].icon}
+                size={140}
                 alt={current.weather[0].description}
                 className="current-icon"
-                width="140"
-                height="140"
               />
               <div className="current-temp-block">
                 <p className="current-temp">
